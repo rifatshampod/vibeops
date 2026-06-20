@@ -61,7 +61,7 @@ If any secrets are missing:
 Run `scripts/leak_scan.sh` on staged files:
 
 ```bash
-bash /path/to/vibeops/scripts/leak_scan.sh --staged /path/to/project
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/leak_scan.sh" --staged /path/to/project
 ```
 
 If leaks found:
@@ -99,7 +99,13 @@ Wait for explicit confirmation. Do not proceed without it.
 
 ## Step 4 — Execute `scripts/deploy.sh`
 
-Run the deploy script and relay its output in plain English. Do not show raw Railway CLI output — translate each step as it completes:
+Run the deploy script:
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/deploy.sh" .infra/config.yml
+```
+
+Relay its output in plain English. Do not show raw Railway CLI output — translate each step as it completes:
 
 - "Running your build..." → "Build finished successfully." or "Build failed — see errors above."
 - "Deploying to dev..." → "Deployed to dev. Checking it's working..."
@@ -185,7 +191,7 @@ Fix the build error above and say "deploy" again when ready.
 Route immediately to `scripts/rollback.sh`:
 
 ```bash
-bash /path/to/vibeops/scripts/rollback.sh [env] .infra/config.yml
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/rollback.sh" [env] .infra/config.yml
 ```
 
 Relay the rollback script's confirmation prompt verbatim. Translate its output to plain English.

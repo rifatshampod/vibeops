@@ -47,6 +47,12 @@ Wait for the script's own "Type 'yes'" prompt. Never pre-confirm.
 
 ## Step 4 — Execute and translate output
 
+Run the provision script:
+
+```bash
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/provision.sh" .infra/config.yml
+```
+
 Stream `scripts/provision.sh`'s output, translated line by line, same approach as `vibeops-deploy`:
 - "Creating Railway project..." → "Setting up your project..."
 - "Creating dev environment..." → "Setting up your dev environment..."

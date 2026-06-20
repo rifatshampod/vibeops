@@ -61,7 +61,7 @@ Wait for explicit confirmation before proceeding.
 ## Step 4 — Run on dev
 
 ```bash
-bash /path/to/vibeops/scripts/safe_migrate.sh dev .infra/config.yml
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/safe_migrate.sh" dev .infra/config.yml
 ```
 
 Translate the script's output to plain language as it runs. The script prints its own confirmation prompt ("Type 'yes' to run this") — relay it verbatim, do not pre-confirm on the user's behalf.
@@ -80,7 +80,7 @@ If `environments` in config includes `prod`, offer to continue:
 If yes:
 
 ```bash
-bash /path/to/vibeops/scripts/safe_migrate.sh prod .infra/config.yml
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/safe_migrate.sh" prod .infra/config.yml
 ```
 
 The script will, in order:

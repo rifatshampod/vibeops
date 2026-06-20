@@ -30,7 +30,7 @@ If there's any hesitation, stop and clarify rather than proceeding.
 ## Step 2 — Run `scripts/teardown.sh`
 
 ```bash
-bash /path/to/vibeops/scripts/teardown.sh .infra/config.yml
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/teardown.sh" .infra/config.yml
 ```
 
 The script enforces two separate confirmation gates — relay both verbatim, never pre-confirm on the user's behalf:

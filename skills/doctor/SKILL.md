@@ -34,7 +34,7 @@ Run every step even if an earlier one finds the cause — the report should be c
 
 Run a fresh `detect_stack.sh` to get the expected runtime:
 ```bash
-bash /path/to/vibeops/scripts/detect_stack.sh /path/to/project
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/detect_stack.sh" /path/to/project
 ```
 
 Compare the `runtime` field against what's actually deployed (build logs show the installed runtime version — `railway logs --environment [env]` near the start of the build).

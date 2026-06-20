@@ -54,7 +54,7 @@ Show the user what secrets their app needs (names only):
 Cross-reference the `secrets:` list in config against a fresh run of `detect_stack.sh` on the user's project:
 
 ```bash
-bash /path/to/vibeops/scripts/detect_stack.sh /path/to/user/project
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/detect_stack.sh" /path/to/user/project
 ```
 
 Compare `env_vars_referenced` from the JSON output against the names in `secrets:`. If any variable is referenced in code but missing from the `secrets:` list, flag it:
@@ -70,7 +70,7 @@ Do not add variables automatically — ask first.
 Run `scripts/leak_scan.sh` on the full project:
 
 ```bash
-bash /path/to/vibeops/scripts/leak_scan.sh --all /path/to/user/project
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/leak_scan.sh" --all /path/to/user/project
 ```
 
 **If leaks are found — STOP. Do not proceed to Steps 4–7.**
@@ -157,7 +157,7 @@ Tell the user what's about to happen:
 
 Run for the `dev` environment:
 ```bash
-bash /path/to/vibeops/scripts/set_secrets.sh dev .infra/config.yml
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/set_secrets.sh" dev .infra/config.yml
 ```
 
 The script handles all prompting and Railway CLI calls. Relay its output to the user, translated to plain language.
@@ -167,7 +167,7 @@ If `environments: [dev, prod]` in config, offer to repeat for production:
 
 If yes:
 ```bash
-bash /path/to/vibeops/scripts/set_secrets.sh prod .infra/config.yml
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/set_secrets.sh" prod .infra/config.yml
 ```
 
 ### Manual fallback (if Railway CLI unavailable)

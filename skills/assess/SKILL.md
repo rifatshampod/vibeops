@@ -20,7 +20,7 @@ You are running a read-only assessment of the user's project. Your goal is to un
 Run `scripts/detect_stack.sh` from the **user's project directory** (the directory where their code lives, not the vibeops skill directory).
 
 ```bash
-bash /path/to/vibeops/scripts/detect_stack.sh /path/to/user/project
+bash "${CLAUDE_PLUGIN_ROOT}/scripts/detect_stack.sh" /path/to/user/project
 ```
 
 Parse the JSON output. If the `error` field is non-null, note it internally — do not expose the raw technical error message to the user. Instead, proceed with what was detected and note any gaps.
