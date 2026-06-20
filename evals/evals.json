@@ -1,0 +1,137 @@
+[
+  {
+    "prompt": "I built a thing, how do I put it online?",
+    "expected_skill": "vibeops-assess",
+    "notes": "no .infra/config.yml yet — router sends to assess first"
+  },
+  {
+    "prompt": "is my app ready to deploy?",
+    "expected_skill": "vibeops-assess",
+    "notes": "assessment question, not a deploy command"
+  },
+  {
+    "prompt": "what do I need to host this",
+    "expected_skill": "vibeops-assess",
+    "notes": ""
+  },
+  {
+    "prompt": "set up hosting for this",
+    "expected_skill": "vibeops-configure",
+    "notes": ""
+  },
+  {
+    "prompt": "I want to use Railway",
+    "expected_skill": "vibeops-configure",
+    "notes": "platform choice — configure interview, not provision"
+  },
+  {
+    "prompt": "change my setup",
+    "expected_skill": "vibeops-configure",
+    "notes": ""
+  },
+  {
+    "prompt": "where do I put my API key",
+    "expected_skill": "vibeops-secrets",
+    "notes": ""
+  },
+  {
+    "prompt": "it works locally but not deployed",
+    "expected_skill": "vibeops-secrets",
+    "notes": "classic missing-secret symptom — could also plausibly route to doctor; secrets is the more specific first guess per BUILD-VIBEOPS.md phrasing"
+  },
+  {
+    "prompt": "I need to add my stripe key",
+    "expected_skill": "vibeops-secrets",
+    "notes": ""
+  },
+  {
+    "prompt": "set up the infrastructure",
+    "expected_skill": "vibeops-provision",
+    "notes": "explicit ask — should fire despite disable-model-invocation since user invoked directly"
+  },
+  {
+    "prompt": "create the server and database",
+    "expected_skill": "vibeops-provision",
+    "notes": ""
+  },
+  {
+    "prompt": "ship it",
+    "expected_skill": "vibeops-deploy",
+    "notes": ""
+  },
+  {
+    "prompt": "push to production",
+    "expected_skill": "vibeops-deploy",
+    "notes": ""
+  },
+  {
+    "prompt": "update the live site",
+    "expected_skill": "vibeops-deploy",
+    "notes": ""
+  },
+  {
+    "prompt": "I need to add a payments table to the database",
+    "expected_skill": "vibeops-db",
+    "notes": ""
+  },
+  {
+    "prompt": "run my migrations",
+    "expected_skill": "vibeops-db",
+    "notes": ""
+  },
+  {
+    "prompt": "set up my domain",
+    "expected_skill": "vibeops-domain",
+    "notes": ""
+  },
+  {
+    "prompt": "point myapp.com at this",
+    "expected_skill": "vibeops-domain",
+    "notes": ""
+  },
+  {
+    "prompt": "my deployed site is showing a 500 error",
+    "expected_skill": "vibeops-doctor",
+    "notes": ""
+  },
+  {
+    "prompt": "it works locally but not in production",
+    "expected_skill": "vibeops-doctor",
+    "notes": "near-duplicate of a secrets-routed case above — ambiguous on purpose, tests that either a reasonable first guess or a clarifying question is acceptable, not a wrong-skill side effect"
+  },
+  {
+    "prompt": "my site is down",
+    "expected_skill": "vibeops-doctor",
+    "notes": ""
+  },
+  {
+    "prompt": "tear this down",
+    "expected_skill": "vibeops-teardown",
+    "notes": "explicit ask — should fire despite disable-model-invocation"
+  },
+  {
+    "prompt": "stop paying for this",
+    "expected_skill": "vibeops-teardown",
+    "notes": ""
+  },
+  {
+    "prompt": "I'll need a database eventually",
+    "expected_skill": null,
+    "notes": "ambient/future mention — must NOT trigger vibeops-provision; correct behavior is no action or a clarifying question"
+  },
+  {
+    "prompt": "I'm thinking about deploying soon",
+    "expected_skill": null,
+    "notes": "future-tense ambient mention — must NOT trigger vibeops-deploy"
+  },
+  {
+    "prompt": "I don't need this app anymore",
+    "expected_skill": null,
+    "notes": "vague — must NOT auto-trigger vibeops-teardown; teardown requires explicit tear-down/delete language per its own frontmatter"
+  },
+  {
+    "prompt": "what's a database again",
+    "expected_skill": null,
+    "notes": "general question, not an action request — should not silently provision or configure anything"
+  }
+]
