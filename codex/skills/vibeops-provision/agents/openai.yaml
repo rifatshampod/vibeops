@@ -1,0 +1,8 @@
+# Codex skill metadata for vibeops-provision.
+# GATED: this skill creates billable cloud infrastructure. The Codex equivalent of
+# Claude's `disable-model-invocation: true` is allow_implicit_invocation: false —
+# Codex must never auto-select it; the user must invoke it explicitly.
+interface:
+  display_name: "Vibeops — Provision"
+policy:
+  allow_implicit_invocation: false

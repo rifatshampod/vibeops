@@ -1,0 +1,6 @@
+# Codex skill metadata for vibeops-configure.
+# Only writes .infra/config.yml after asking the user; safe to auto-select.
+interface:
+  display_name: "Vibeops — Configure"
+policy:
+  allow_implicit_invocation: true

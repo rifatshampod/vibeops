@@ -1,0 +1,6 @@
+# Codex skill metadata for vibeops-domain.
+# Guides Dashboard steps and runs read-only DNS/TLS checks; safe to auto-select.
+interface:
+  display_name: "Vibeops — Domain"
+policy:
+  allow_implicit_invocation: true

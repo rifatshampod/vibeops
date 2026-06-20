@@ -1,0 +1,9 @@
+# Codex skill metadata for vibeops-deploy.
+# GATED: this skill builds and deploys to live environments and can change what
+# real users see. The Codex equivalent of Claude's `disable-model-invocation: true`
+# is allow_implicit_invocation: false — Codex must never auto-select it; the user
+# must invoke it explicitly (e.g. `$vibeops-deploy`).
+interface:
+  display_name: "Vibeops — Deploy"
+policy:
+  allow_implicit_invocation: false

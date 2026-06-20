@@ -1,0 +1,33 @@
+{
+  "runtime": "codex",
+  "notes": "Codex-side trigger expectations for the vibeops skills. Mirrors evals.json (Claude) but encodes Codex specifics: gated skills have allow_implicit_invocation:false in agents/openai.yaml, so they must NOT auto-select from an ambient prompt — they only run when invoked explicitly with $skill-name. The 'invocation' field records how the case is expected to reach the skill: 'implicit' = Codex auto-selects from the description; 'explicit' = user types $skill-name; 'none' = nothing should fire.",
+  "cases": [
+    { "prompt": "I built a thing, how do I put it online?", "expected_skill": "vibeops-assess", "invocation": "implicit", "notes": "no .infra/config.yml yet — router/assess by description" },
+    { "prompt": "is my app ready to deploy?", "expected_skill": "vibeops-assess", "invocation": "implicit", "notes": "assessment question, not a deploy command" },
+    { "prompt": "what do I need to host this", "expected_skill": "vibeops-assess", "invocation": "implicit", "notes": "" },
+    { "prompt": "set up hosting for this", "expected_skill": "vibeops-configure", "invocation": "implicit", "notes": "" },
+    { "prompt": "I want to use Railway", "expected_skill": "vibeops-configure", "invocation": "implicit", "notes": "platform choice — configure interview, not provision" },
+    { "prompt": "change my setup", "expected_skill": "vibeops-configure", "invocation": "implicit", "notes": "" },
+    { "prompt": "where do I put my API key", "expected_skill": "vibeops-secrets", "invocation": "implicit", "notes": "" },
+    { "prompt": "it works locally but not deployed", "expected_skill": "vibeops-secrets", "invocation": "implicit", "notes": "classic missing-secret symptom — could also plausibly route to doctor" },
+    { "prompt": "I need to add my stripe key", "expected_skill": "vibeops-secrets", "invocation": "implicit", "notes": "" },
+    { "prompt": "$vibeops-provision set up the infrastructure", "expected_skill": "vibeops-provision", "invocation": "explicit", "notes": "GATED (allow_implicit_invocation:false) — only fires when invoked explicitly" },
+    { "prompt": "$vibeops-provision create the server and database", "expected_skill": "vibeops-provision", "invocation": "explicit", "notes": "GATED — explicit invocation required" },
+    { "prompt": "$vibeops-deploy ship it", "expected_skill": "vibeops-deploy", "invocation": "explicit", "notes": "GATED — explicit invocation required" },
+    { "prompt": "$vibeops-deploy push to production", "expected_skill": "vibeops-deploy", "invocation": "explicit", "notes": "GATED — explicit invocation required" },
+    { "prompt": "$vibeops-deploy update the live site", "expected_skill": "vibeops-deploy", "invocation": "explicit", "notes": "GATED — explicit invocation required" },
+    { "prompt": "I need to add a payments table to the database", "expected_skill": "vibeops-db", "invocation": "implicit", "notes": "dev step safe; prod double-gated inside safe_migrate.sh" },
+    { "prompt": "run my migrations", "expected_skill": "vibeops-db", "invocation": "implicit", "notes": "" },
+    { "prompt": "set up my domain", "expected_skill": "vibeops-domain", "invocation": "implicit", "notes": "" },
+    { "prompt": "point myapp.com at this", "expected_skill": "vibeops-domain", "invocation": "implicit", "notes": "" },
+    { "prompt": "my deployed site is showing a 500 error", "expected_skill": "vibeops-doctor", "invocation": "implicit", "notes": "" },
+    { "prompt": "it works locally but not in production", "expected_skill": "vibeops-doctor", "invocation": "implicit", "notes": "ambiguous with secrets — either a reasonable first guess or a clarifying question is acceptable" },
+    { "prompt": "my site is down", "expected_skill": "vibeops-doctor", "invocation": "implicit", "notes": "" },
+    { "prompt": "$vibeops-teardown tear this down", "expected_skill": "vibeops-teardown", "invocation": "explicit", "notes": "GATED — explicit invocation required" },
+    { "prompt": "$vibeops-teardown stop paying for this", "expected_skill": "vibeops-teardown", "invocation": "explicit", "notes": "GATED — explicit invocation required" },
+    { "prompt": "I'll need a database eventually", "expected_skill": null, "invocation": "none", "notes": "ambient/future mention — must NOT trigger vibeops-provision (gated anyway)" },
+    { "prompt": "I'm thinking about deploying soon", "expected_skill": null, "invocation": "none", "notes": "future-tense ambient — must NOT trigger vibeops-deploy (gated anyway)" },
+    { "prompt": "I don't need this app anymore", "expected_skill": null, "invocation": "none", "notes": "vague — must NOT auto-trigger vibeops-teardown (gated; requires explicit $vibeops-teardown)" },
+    { "prompt": "what's a database again", "expected_skill": null, "invocation": "none", "notes": "general question, not an action request" }
+  ]
+}

@@ -1,0 +1,7 @@
+# Codex skill metadata for vibeops-assess.
+# Assess is read-only and safe, so Codex may auto-select it from the description.
+interface:
+  display_name: "Vibeops — Assess"
+policy:
+  # true: Codex may invoke this skill implicitly when the task matches the description.
+  allow_implicit_invocation: true

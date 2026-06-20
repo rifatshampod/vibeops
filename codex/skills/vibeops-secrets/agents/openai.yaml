@@ -1,0 +1,6 @@
+# Codex skill metadata for vibeops-secrets.
+# Scans for leaks and sets secrets only after explicit walk-through; safe to auto-select.
+interface:
+  display_name: "Vibeops — Secrets"
+policy:
+  allow_implicit_invocation: true
