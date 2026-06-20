@@ -40,7 +40,7 @@ Render is supported as an alternative.
 ## Install
 
 ```bash
-claude skills install https://github.com/rifatbinmonsur/vibeops
+claude skills install https://github.com/rifatshampod/vibeops
 ```
 
 Or from local:
