@@ -39,14 +39,18 @@ Render is supported as an alternative.
 
 ## Install
 
+Clone or copy this repo into your Claude Code skills directory:
+
 ```bash
-claude skills install https://github.com/rifatshampod/vibeops
+git clone https://github.com/rifatshampod/vibeops ~/.claude/skills/vibeops
 ```
 
-Or from local:
+Or from a local copy:
 ```bash
-claude skills install /path/to/vibeops
+cp -r /path/to/vibeops ~/.claude/skills/vibeops
 ```
+
+Restart Claude Code (or start a new session) and the skill is available.
 
 After installing, try:
 ```
