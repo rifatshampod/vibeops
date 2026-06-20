@@ -32,6 +32,7 @@ Check the user's project for `.infra/config.yml`:
 | "database", "migration", "schema change", "add a table", "update the DB" | `vibeops-db` |
 | "domain", "custom URL", "myapp.com", "DNS", "HTTPS" | `vibeops-domain` |
 | "broken", "down", "500 error", "won't start", "crashing", "not working" | `vibeops-doctor` |
+| "tear down", "delete this", "shut it down", "remove everything", "stop paying for this" | `vibeops-teardown` |
 | First-time user or "what do I need", "assess my project" | `vibeops-assess` |
 
 ## When in doubt
@@ -40,7 +41,7 @@ If you cannot determine the right sub-skill, run `vibeops-assess` — it is alwa
 
 ## What never to do
 
-- Never perform any side-effecting action (deploy, provision, migrate, set secrets) directly from this router skill
+- Never perform any side-effecting action (deploy, provision, migrate, set secrets, tear down) directly from this router skill
 - Never expose raw YAML, technical platform terms, or infrastructure jargon without translation
 - Never ask more than one question at a time
 - Never proceed with a destructive or paid action without the gates defined in `references/safety-rules.md`
