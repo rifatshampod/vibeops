@@ -1,77 +1,103 @@
-# Vibeops
+<div align="center">
 
-**You built something. You want it online. You don't want to learn DevOps.**
+# 🚀 Vibeops
 
-Vibeops is a [Claude Code](https://claude.com/claude-code) skill that handles infrastructure for you. It makes the decisions a DevOps engineer would make — picking the right hosting, setting up a database, managing your secrets, deploying safely — and asks you about it in plain English, not jargon. You answer a few simple questions. It does the rest. Nothing that costs money or breaks things happens without your say-so.
+### Ship your app without learning DevOps.
 
-No servers to configure. No terminal incantations to memorize. You talk, it ships.
+**You built something. You want it online. You don't want to touch a server.**
+Vibeops is the DevOps engineer that lives in your terminal — it makes the calls, you answer in plain English.
 
----
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Works with Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](https://claude.com/claude-code) [![Platform: Railway](https://img.shields.io/badge/deploys%20to-Railway-0B0D0E.svg)](https://railway.app) [![Status](https://img.shields.io/badge/launch%20profile-stable-brightgreen.svg)](#roadmap)
 
-## Contents
+```
+/plugin marketplace add rifatshampod/vibeops
+/plugin install vibeops@vibeops
+```
 
-- [What it does](#what-it-does)
-- [Who it's for](#who-its-for)
-- [Install](#install)
-- [Quickstart](#quickstart)
-- [Full walkthrough](#full-walkthrough-start-to-live-url) — see exactly what it looks like
-- [The lifecycle](#the-lifecycle)
-- [Every skill, explained](#every-skill-explained)
-- [How it keeps you safe](#how-it-keeps-you-safe)
-- [What it costs](#what-it-costs)
-- [Where your settings live](#where-your-settings-live)
-- [Platforms](#platforms)
-- [Troubleshooting](#troubleshooting)
-- [FAQ](#faq)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
-- [License](#license)
+</div>
 
 ---
 
-## What it does
+<!--
+  DEMO: A short terminal recording is the single biggest appeal boost here.
+  Record one with asciinema (https://asciinema.org) or terminalizer, export a GIF,
+  drop it in docs/demo.gif, and replace the block below with:
+      <p align="center"><img src="docs/demo.gif" alt="Vibeops demo" width="800"></p>
+  Until then, the scripted teaser below stands in.
+-->
 
-- **Talks to you like a person.** No "configure your Postgres connection pool." Instead: "Does your app need to remember things between visits?"
-- **Makes the hard calls for you.** Which platform, what size, when you need a database vs. a cache — it decides, the way a senior engineer would, and explains the choice in one sentence.
-- **Gates everything risky.** Anything that costs money shows you the price first. Anything that touches your live site asks for a second confirmation. Anything destructive is refused outright.
-- **Remembers your setup.** Your choices are saved to a small file in your project, so it behaves the same every time — across sessions, across machines.
-- **Takes you the whole way.** From "how do I put this online?" to a live URL with a custom domain, automatic backups, and one-command rollback if something goes wrong.
+> **You:** I built a task tracker, how do I put it online?
+>
+> **Vibeops:** You've built a Next.js app that needs a database. Recommended: the `launch` setup on Railway — roughly **$15–25/month**. Want me to set it up? I'll ask a few quick questions.
+>
+> **You:** yes
+>
+> *…a few plain-English questions later…*
+>
+> **Vibeops:** 🚀 Your app is live! → `https://task-tracker-production.up.railway.app`
+> Say "rollback" anytime and I'll revert in one step.
+
+<sub>👉 See the [full walkthrough](#full-walkthrough-start-to-live-url) for every step, including the secret-leak catch and the production safety lock.</sub>
+
+---
+
+## Why it's different
+
+|  | Vibeops |
+|---|---|
+| 🗣️ **Speaks human** | "Does your app need to remember things between visits?" — never "configure your Postgres connection pool." |
+| 🧠 **Decides for you** | Platform, size, database-vs-cache — it makes the senior-engineer call and explains it in one line. |
+| 🛡️ **Can't bankrupt or break you** | Costs shown before spending. Live-site changes need a typed confirmation. Destructive commands refused outright. |
+| 💾 **Remembers everything** | Your setup lives in one small file — consistent across sessions and machines. |
+| 🏁 **Goes the whole way** | From "how do I put this online?" to a live URL, custom domain, daily backups, and one-command rollback. |
+
+<details>
+<summary>📖 <strong>Table of contents</strong></summary>
+
+[Who it's for](#who-its-for) · [Install](#install) · [Quickstart](#quickstart) · [Full walkthrough](#full-walkthrough-start-to-live-url) · [The lifecycle](#the-lifecycle) · [Slash commands](#slash-commands) · [Every skill](#every-skill-explained) · [How it keeps you safe](#how-it-keeps-you-safe) · [What it costs](#what-it-costs) · [Where your settings live](#where-your-settings-live) · [Platforms](#platforms) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license)
+
+</details>
 
 ---
 
 ## Who it's for
 
-**This is for you if:**
-
-- You built an app — a side project, a SaaS, a portfolio, anything — and you want it on the internet.
-- You've never configured a server and you'd rather not start now.
-- You want a safe, guided path from "it works on my laptop" to "it's live."
-
-**This probably isn't for you if:**
-
-- You want hands-on control of your infrastructure (Kubernetes, custom Terraform, multi-region setups). Vibeops makes opinionated choices for simplicity — it trades control for not-having-to-think. If you want the raw controls, use the platform's own tooling directly.
+| ✅ **Built for you** | 🚫 **Not for you** |
+|---|---|
+| You built an app — side project, SaaS, portfolio — and want it online | You want hands-on infra control (Kubernetes, custom Terraform, multi-region) |
+| You've never configured a server, and don't want to start | You'd rather drive the platform's raw tooling yourself |
+| You want a safe, guided path from "works on my laptop" to "it's live" | Vibeops trades control for not-having-to-think — by design |
 
 ---
 
 ## Install
 
-Vibeops is a Claude Code skill — it lives as a folder in your Claude Code skills directory.
+Vibeops is a Claude Code **plugin**. The easiest way to install it is from its marketplace.
 
-**From GitHub:**
+**Recommended — install as a plugin:**
+
+```
+/plugin marketplace add rifatshampod/vibeops
+/plugin install vibeops@vibeops
+```
+
+That's it — you get the natural-language skill **and** all the `/vibeops-*` slash commands. Run `/help` to see them.
+
+**Alternative — install as a plain skill (no slash commands):**
+
+If you'd rather just drop it in as a skill folder, clone or copy the repo into your skills directory:
 
 ```bash
 git clone https://github.com/rifatshampod/vibeops ~/.claude/skills/vibeops
 ```
 
-**Or from a local copy:**
-
 ```bash
 cp -r /path/to/vibeops ~/.claude/skills/vibeops
 ```
 
-Then **restart Claude Code** (or start a new session) and the skill is live.
+Then **restart Claude Code** (or start a new session). You get natural-language triggering, but not the slash commands — those come with the plugin install above.
 
-> **Note:** There is no `claude skills install` command. Skills are just folders under `~/.claude/skills/`. Dropping the repo there and restarting is the whole install.
+> **Note:** There is no `claude skills install` command. The plugin install uses `/plugin` inside Claude Code; the skill install is just a folder under `~/.claude/skills/`.
 
 **You'll also want:**
 
@@ -295,6 +321,38 @@ Vibeops is one skill that routes to nine specialists. You never pick which one �
 
 ---
 
+## Slash commands
+
+You never *have* to use commands — plain English works everywhere. But if you installed Vibeops as a plugin, every step also has a `/` command for when you want to be explicit. They show up in `/help`, and (because they're plugin commands) Claude Code namespaces them as `/vibeops:...`.
+
+**Getting live:**
+
+| Command | Does |
+|---|---|
+| `/vibeops [what you want]` | Start here — routes you to the right step automatically |
+| `/vibeops-assess` | What does my app need? (read-only) |
+| `/vibeops-configure` | Set up or change my hosting |
+| `/vibeops-secrets` | Set my keys & passwords safely |
+| `/vibeops-provision` 🔒 | Build the cloud infrastructure |
+| `/vibeops-deploy [dev\|prod]` 🔒 | Build and ship it |
+| `/vibeops-domain [domain]` | Use my own web address |
+
+**Anytime:**
+
+| Command | Does |
+|---|---|
+| `/vibeops-status` | What's my setup, and what's deployed? (read-only) |
+| `/vibeops-cost` | What am I paying? (read-only) |
+| `/vibeops-db` | Change my database safely |
+| `/vibeops-doctor` | Something's broken — diagnose and fix it |
+| `/vibeops-rollback [dev\|prod]` | Undo the last deploy |
+| `/vibeops-teardown` 🔒 | Delete everything, stop billing |
+| `/vibeops-help` | Show this whole list as a quick card |
+
+🔒 = only runs when you ask explicitly (these cost money or can't be undone). `/vibeops-status`, `/vibeops-cost`, and `/vibeops-help` are quick utilities with no equivalent in plain-language mode — handy for a fast "where am I / what's this costing" check.
+
+---
+
 ## Every skill, explained
 
 <details open>
@@ -471,6 +529,11 @@ You can edit this file by hand if you know what you're doing, or just tell Vibeo
 
 ## Troubleshooting
 
+<details>
+<summary>Common questions — click to expand</summary>
+
+<br>
+
 **Nothing happened when I said "deploy."**
 Vibeops needs your project configured first. Say "set up hosting" to run the configure step — it'll create your `.infra/config.yml`. The deploy step also only fires on an explicit ask ("deploy", "ship it"), by design.
 
@@ -489,9 +552,16 @@ Say **"rollback"** — it reverts to the previous version in one step. Then say 
 **I'm worried about the bill.**
 Nothing billable runs without showing you the cost and waiting for your "yes." To stop all charges entirely, say "tear this down" — it deletes everything (after heavy confirmation) so billing stops.
 
+</details>
+
 ---
 
 ## FAQ
+
+<details>
+<summary>Is it safe? Will it delete my stuff? Does it work with Cursor? — click to expand</summary>
+
+<br>
 
 **Is it safe to let it run things on my account?**
 Yes — that's the entire design. It refuses destructive commands, locks your live site behind a typed confirmation, scans for leaked secrets before every deploy, shows costs before spending, and never deletes anything without two explicit confirmations. See [How it keeps you safe](#how-it-keeps-you-safe).
@@ -500,7 +570,7 @@ Yes — that's the entire design. It refuses destructive commands, locks your li
 Only if you explicitly ask it to, via the teardown skill, and only after you type your app name *and* `DELETE EVERYTHING`. It will never delete anything on its own.
 
 **Does it work with Cursor or Codex?**
-Vibeops is built and tested for Claude Code first. It's a standard `SKILL.md`-format skill, so it's portable to any agent that supports that format — but Claude Code is the supported target today.
+Claude Code is the supported target today — that's where you get the plugin, the slash commands, and natural-language triggering. The portable core (the bash scripts and reference docs that do the real work) isn't Claude-specific, so first-class Cursor and Codex adapters are planned (see the [Roadmap](#roadmap)). Until then, Claude Code is the path that works end-to-end.
 
 **What if I already have a Railway project?**
 The provision step checks what already exists and links to it rather than creating duplicates (Rule 6). It won't double up your resources or your bill.
@@ -511,6 +581,8 @@ Yes — just ask. By default it talks in plain English, but say "show me the con
 **What's not built yet?**
 Only the `launch` profile is fully built today. Two other profiles (a throwaway `demo` setup and a `vps` self-hosted setup) and fuller Render support are planned — see the [Roadmap](#roadmap).
 
+</details>
+
 ---
 
 ## Roadmap
@@ -519,19 +591,30 @@ Only the `launch` profile is fully built today. Two other profiles (a throwaway 
 - ⏳ **`demo` profile** — a quick, cheap, throwaway setup for showing something off.
 - ⏳ **`vps` profile** — a self-hosted option for people who want to run on their own server.
 - ⏳ **Fuller Render support** — bring Render to parity with Railway.
+- ⏳ **Cursor & Codex adapters** — reuse the same portable scripts via `.cursor/rules/` and `AGENTS.md` so Vibeops works in those agents too.
 
 ---
 
 ## Contributing
 
-Vibeops is plain `SKILL.md` files plus bash scripts — no build step, no framework. If you can read Markdown and shell, you can contribute.
+Vibeops is a Claude Code plugin: plain `SKILL.md` files, markdown slash commands, and bash scripts — no build step, no framework. If you can read Markdown and shell, you can contribute.
+
+<details>
+<summary>Repo layout & house rules — click to expand</summary>
+
+<br>
 
 **Repo layout:**
 
 ```
 vibeops/
-├── SKILL.md              # the router — routes intent to the right sub-skill
-├── skills/               # the nine sub-skills, one folder each
+├── .claude-plugin/
+│   ├── plugin.json       # plugin manifest (name, version, metadata)
+│   └── marketplace.json  # one-repo marketplace for /plugin install
+├── skills/
+│   ├── vibeops/          # the router — routes intent to the right sub-skill
+│   └── …                 # the nine sub-skills, one folder each
+├── commands/             # the /vibeops-* slash commands (thin wrappers over skills)
 ├── references/           # shared specs loaded on demand
 │   ├── safety-rules.md   # the six guardrails — encoded once, referenced everywhere
 │   ├── config-schema.md  # the .infra/config.yml schema
@@ -540,6 +623,8 @@ vibeops/
 ├── scripts/              # deterministic bash for anything risky
 └── evals/evals.json      # trigger test cases (which prompt should fire which skill)
 ```
+
+Scripts are invoked from skills via `${CLAUDE_PLUGIN_ROOT}/scripts/…` so they resolve correctly after the plugin is copied into Claude Code's cache on install. Slash commands stay thin — they defer to the matching skill, keeping one source of truth in `skills/` (and keeping the logic portable for the planned Cursor/Codex adapters).
 
 **House rules** (from the build playbook — please keep them):
 
@@ -552,8 +637,14 @@ vibeops/
 
 The trigger test cases in `evals/evals.json` map realistic user prompts to the skill that should handle them (including cases that should *not* trigger the gated skills). Add a case when you change routing.
 
+</details>
+
 ---
 
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+<div align="center">
+<sub>Built for people who'd rather ship than configure. 🚀</sub>
+</div>
