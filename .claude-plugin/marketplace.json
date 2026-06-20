@@ -1,0 +1,18 @@
+{
+  "name": "vibeops",
+  "metadata": {
+    "description": "Infrastructure for vibe coders — deploy, host, and ship an app online in plain English, with every risky or costly action gated."
+  },
+  "owner": {
+    "name": "Rifat Bin Monsur",
+    "url": "https://github.com/rifatshampod"
+  },
+  "plugins": [
+    {
+      "name": "vibeops",
+      "source": "./",
+      "description": "Deploy, host, and ship an app online in plain English. Routes to the right step automatically; gates everything costly or destructive.",
+      "category": "devops"
+    }
+  ]
+}

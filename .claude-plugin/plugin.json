@@ -1,0 +1,13 @@
+{
+  "name": "vibeops",
+  "version": "1.0.0",
+  "description": "Infrastructure for vibe coders — deploy, host, and ship an app online in plain English, with every risky or costly action gated.",
+  "author": {
+    "name": "Rifat Bin Monsur",
+    "url": "https://github.com/rifatshampod"
+  },
+  "homepage": "https://github.com/rifatshampod/vibeops",
+  "repository": "https://github.com/rifatshampod/vibeops",
+  "license": "MIT",
+  "keywords": ["deployment", "devops", "railway", "hosting", "vibe-coding"]
+}
