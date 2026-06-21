@@ -1,0 +1,7 @@
+# Codex skill metadata for the vibeops router.
+# The router only reads state and routes; it never side-effects, so implicit
+# selection is safe and desirable (this is the main natural-language entry point).
+interface:
+  display_name: "Vibeops"
+policy:
+  allow_implicit_invocation: true

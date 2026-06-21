@@ -1,0 +1,7 @@
+# Codex skill metadata for vibeops-doctor.
+# Read-only triage (logs, variables list, curl). Auto-selection is desirable so a
+# user saying "my site is down" gets the runbook immediately.
+interface:
+  display_name: "Vibeops — Doctor"
+policy:
+  allow_implicit_invocation: true

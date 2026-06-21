@@ -109,6 +109,8 @@ Then **restart Claude Code** (or start a new session). You get natural-language 
 
 Vibeops will walk you through logging into Railway when the time comes — you don't need to set anything up in advance.
 
+**Using OpenAI Codex instead?** Vibeops runs there too — same skills, same shared scripts. Follow [`codex/README.md`](codex/README.md) to install the Codex adapter.
+
 ---
 
 ## Quickstart
@@ -570,7 +572,7 @@ Yes — that's the entire design. It refuses destructive commands, locks your li
 Only if you explicitly ask it to, via the teardown skill, and only after you type your app name *and* `DELETE EVERYTHING`. It will never delete anything on its own.
 
 **Does it work with Cursor or Codex?**
-Claude Code is the supported target today — that's where you get the plugin, the slash commands, and natural-language triggering. The portable core (the bash scripts and reference docs that do the real work) isn't Claude-specific, so first-class Cursor and Codex adapters are planned (see the [Roadmap](#roadmap)). Until then, Claude Code is the path that works end-to-end.
+**Codex: yes.** Vibeops ships a first-class OpenAI Codex adapter — the same 9 skills plus router, reusing the exact same shared scripts and reference docs as the Claude Code plugin. See [`codex/README.md`](codex/README.md) to install and use it in Codex. **Cursor** is still planned (see the [Roadmap](#roadmap)). **Claude Code** remains fully supported as before.
 
 **What if I already have a Railway project?**
 The provision step checks what already exists and links to it rather than creating duplicates (Rule 6). It won't double up your resources or your bill.
@@ -591,7 +593,8 @@ Only the `launch` profile is fully built today. Two other profiles (a throwaway 
 - ⏳ **`demo` profile** — a quick, cheap, throwaway setup for showing something off.
 - ⏳ **`vps` profile** — a self-hosted option for people who want to run on their own server.
 - ⏳ **Fuller Render support** — bring Render to parity with Railway.
-- ⏳ **Cursor & Codex adapters** — reuse the same portable scripts via `.cursor/rules/` and `AGENTS.md` so Vibeops works in those agents too.
+- ✅ **Codex adapter** — Vibeops runs in OpenAI Codex too, as skills that reuse the same shared scripts and references. See [`codex/README.md`](codex/README.md). **Done.**
+- ⏳ **Cursor adapter** — reuse the same portable scripts via `.cursor/rules/` so Vibeops works in Cursor too.
 
 ---
 

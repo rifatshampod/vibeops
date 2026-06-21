@@ -1,0 +1,7 @@
+# Codex skill metadata for vibeops-db.
+# Runs migrations only through safe_migrate.sh with explicit gates; the dev step is
+# safe and prod is double-gated inside the script, so implicit selection is allowed.
+interface:
+  display_name: "Vibeops — Database"
+policy:
+  allow_implicit_invocation: true
