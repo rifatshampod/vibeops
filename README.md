@@ -7,7 +7,7 @@
 **You built something. You want it online. You don't want to touch a server.**
 Vibeops is the DevOps engineer that lives in your terminal — it makes the calls, you answer in plain English.
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Works with Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](https://claude.com/claude-code) [![Platform: Railway](https://img.shields.io/badge/deploys%20to-Railway-0B0D0E.svg)](https://railway.app) [![Status](https://img.shields.io/badge/launch%20profile-stable-brightgreen.svg)](#roadmap)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE) [![Works with Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-7C3AED.svg)](https://claude.com/claude-code) [![Works with OpenAI Codex](https://img.shields.io/badge/OpenAI%20Codex-skills-10A37F.svg)](#run-it-in-codex) [![Platform: Railway](https://img.shields.io/badge/deploys%20to-Railway-0B0D0E.svg)](https://railway.app) [![Status](https://img.shields.io/badge/launch%20profile-stable-brightgreen.svg)](#roadmap)
 
 ```
 /plugin marketplace add rifatshampod/vibeops
@@ -54,7 +54,7 @@ Vibeops is the DevOps engineer that lives in your terminal — it makes the call
 <details>
 <summary>📖 <strong>Table of contents</strong></summary>
 
-[Who it's for](#who-its-for) · [Install](#install) · [Quickstart](#quickstart) · [Full walkthrough](#full-walkthrough-start-to-live-url) · [The lifecycle](#the-lifecycle) · [Slash commands](#slash-commands) · [Every skill](#every-skill-explained) · [How it keeps you safe](#how-it-keeps-you-safe) · [What it costs](#what-it-costs) · [Where your settings live](#where-your-settings-live) · [Platforms](#platforms) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license)
+[Who it's for](#who-its-for) · [Install](#install) · [Run it in Codex](#run-it-in-codex) · [Quickstart](#quickstart) · [Full walkthrough](#full-walkthrough-start-to-live-url) · [The lifecycle](#the-lifecycle) · [Slash commands](#slash-commands) · [Every skill](#every-skill-explained) · [How it keeps you safe](#how-it-keeps-you-safe) · [What it costs](#what-it-costs) · [Where your settings live](#where-your-settings-live) · [Platforms](#platforms) · [Troubleshooting](#troubleshooting) · [FAQ](#faq) · [Roadmap](#roadmap) · [Contributing](#contributing) · [License](#license)
 
 </details>
 
@@ -109,7 +109,52 @@ Then **restart Claude Code** (or start a new session). You get natural-language 
 
 Vibeops will walk you through logging into Railway when the time comes — you don't need to set anything up in advance.
 
-**Using OpenAI Codex instead?** Vibeops runs there too — same skills, same shared scripts. Follow [`codex/README.md`](codex/README.md) to install the Codex adapter.
+---
+
+## Run it in Codex
+
+Vibeops also runs in **OpenAI Codex** — the same router + 9 skills, reusing the exact same shared scripts and references as the Claude Code plugin. There's **one** copy of the logic; only the thin skill wrappers differ. Full detail lives in [`codex/README.md`](codex/README.md); the short version:
+
+**1. Get the repo and point Codex at the skills.** Codex discovers skills under `~/.codex/skills/` (personal) or `.agents/skills/` (repo-scoped). Symlink so a `git pull` updates both runtimes at once:
+
+```bash
+git clone https://github.com/rifatshampod/vibeops
+mkdir -p ~/.codex/skills
+ln -s "$(pwd)/vibeops/codex/skills/"* ~/.codex/skills/
+```
+
+> Symlinks need Developer Mode or an elevated shell on Windows. If that's a hassle, copy the **whole repo** somewhere stable and discover the skills in place — each skill's relative path back to `../../../scripts/` must still resolve, so don't copy just the `codex/skills` subtree. See [`codex/README.md`](codex/README.md) for the copy route.
+
+**2. Verify.** In a Codex session:
+
+```
+/skills          # vibeops + the 9 sub-skills should appear
+$vibeops-assess
+```
+
+**3. Use it** — same plain-language flow as Claude. Talk to the router, or invoke a skill directly:
+
+```
+$vibeops I built a Next.js app, how do I get it online?
+```
+
+| You want to… | Invoke |
+|---|---|
+| See what you need + a cost estimate (safe) | `$vibeops-assess` |
+| Set up or change your deploy config | `$vibeops-configure` |
+| Set secrets / scan for leaks | `$vibeops-secrets` |
+| Create the cloud infra (costs money) 🔒 | `$vibeops-provision` |
+| Build and deploy 🔒 | `$vibeops-deploy` |
+| Run a safe migration | `$vibeops-db` |
+| Point a custom domain | `$vibeops-domain` |
+| Diagnose a broken deploy | `$vibeops-doctor` |
+| Delete everything, stop billing 🔒 | `$vibeops-teardown` |
+
+**Gating works the same, by a different mechanism.** Where Claude uses `disable-model-invocation`, Codex uses `allow_implicit_invocation: false` in each skill's `agents/openai.yaml`. The 🔒 skills (`provision`, `deploy`, `teardown`) never auto-run from an ambient mention — you must invoke them explicitly with `$skill-name`. All six safety guardrails are unchanged: they live in the shared `references/safety-rules.md`.
+
+**Prerequisites:** the Codex CLI (or IDE extension) with skills support, the Railway CLI (`npm install -g @railway/cli`), Node.js, and `bash` (on Windows run Codex from Git Bash or WSL — the shared scripts are bash).
+
+> **One Codex gotcha:** Codex doesn't set a plugin-root variable and its bundled-script discovery is currently unreliable ([openai/codex#9226](https://github.com/openai/codex/issues/9226)). Vibeops works around it: each skill resolves an absolute root once via `scripts/vibeops_root.sh`, then calls scripts through it. You don't have to do anything — it's handled in the skill bodies. Just don't copy only the `codex/skills` folder out of the repo, or the relative path to the shared scripts breaks.
 
 ---
 
